@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
-import { Outlet, Link } from 'react-router-dom';
+import { Outlet, Link, useLocation } from 'react-router-dom';
 import { Shield, Heart, HelpCircle, Bug, Menu, X } from 'lucide-react';
 import FeedbackModal from '../components/common/FeedbackModal';
+import BrandMark from '../components/common/BrandMark';
 
 const PublicLayout = () => {
+  const location = useLocation();
   const [feedbackOpen, setFeedbackOpen] = useState(false);
   const [feedbackType, setFeedbackType] = useState('support');
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
@@ -12,36 +14,35 @@ const PublicLayout = () => {
     setFeedbackType(type);
     setFeedbackOpen(true);
   };
+  const immersiveAuth = ['/login', '/register', '/client/setup-password'].includes(location.pathname);
 
   return (
     <div className="min-h-screen bg-cream flex flex-col">
       {/* Top Nav */}
-      <nav className="bg-white/90 backdrop-blur-md border-b border-[#E8E4DC] sticky top-0 z-40">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
+      {!immersiveAuth && <nav className="sticky top-0 z-40 border-b border-[#EAE4E9] bg-[#FBF9F6]/95 backdrop-blur-md">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6">
           <Link to="/" className="flex items-center gap-2">
-            <div className="w-7 h-7 rounded-md bg-brand-500 text-white flex items-center justify-center font-bold text-sm">
-              U
-            </div>
-            <span className="font-bold text-[#1C1C1A] tracking-tight text-base">Unfazed</span>
+            <BrandMark className="w-8 h-8 rounded-lg" />
+            <span className="font-display text-2xl font-semibold tracking-tight text-[#302A37]">Unfazed</span>
           </Link>
 
           {/* Desktop nav links */}
           <div className="hidden md:flex items-center gap-3">
             <Link
               to="/therapists"
-              className="text-xs font-semibold text-[#6B6860] hover:text-accent-500 px-3 py-1.5 transition-colors"
+              className="px-3 py-2 text-sm font-medium text-[#68616E] transition-colors hover:text-brand-600"
             >
               Find a Therapist
             </Link>
             <Link
               to="/login"
-              className="text-xs font-semibold text-[#6B6860] hover:text-brand-500 px-3 py-1.5 transition-colors"
+              className="px-3 py-2 text-sm font-medium text-[#68616E] transition-colors hover:text-brand-600"
             >
               Sign In
             </Link>
             <Link
               to="/register"
-              className="text-xs font-semibold bg-accent-500 text-white px-3.5 py-1.5 rounded-lg hover:bg-accent-600 transition-colors shadow-sm"
+              className="rounded-full bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-brand-700"
             >
               For Therapists
             </Link>
@@ -59,7 +60,7 @@ const PublicLayout = () => {
 
         {/* Mobile nav drawer */}
         {mobileNavOpen && (
-          <div className="md:hidden bg-white border-t border-[#E8E4DC] px-4 py-4 flex flex-col gap-3">
+          <div className="flex flex-col gap-3 border-t border-[#EAE4E9] bg-[#FBF9F6] px-4 py-4 md:hidden">
             <Link
               to="/therapists"
               className="text-sm font-semibold text-accent-600 hover:text-accent-700 py-2 border-b border-[#E8E4DC]"
@@ -83,22 +84,20 @@ const PublicLayout = () => {
             </Link>
           </div>
         )}
-      </nav>
+      </nav>}
 
       {/* Page Content */}
-      <main className="flex-1">
+      <main className="flex-1 page-enter">
         <Outlet />
       </main>
 
       {/* Footer */}
-      <footer className="bg-white border-t border-[#E8E4DC] py-8 text-xs text-[#9C9890]">
+      {!immersiveAuth && <footer className="bg-white border-t border-[#E8E4DC] py-8 text-xs text-[#9C9890]">
         <div className="max-w-6xl mx-auto px-4 space-y-4">
           <div className="flex flex-col md:flex-row items-center justify-between gap-4">
             <div className="flex items-center gap-2">
-              <div className="w-6 h-6 rounded bg-brand-500 text-white flex items-center justify-center font-bold text-xs">
-                U
-              </div>
-              <span className="font-bold text-[#1C1C1A]">Unfazed - support for clients and practices</span>
+              <BrandMark className="w-7 h-7 rounded-lg" />
+              <span className="font-semibold text-[#202821]">Unfazed — support for clients and practices</span>
             </div>
 
             <div className="flex flex-wrap items-center justify-center gap-5 text-[#6B6860]">
@@ -138,7 +137,7 @@ const PublicLayout = () => {
             </div>
           </div>
         </div>
-      </footer>
+      </footer>}
 
       <FeedbackModal
         isOpen={feedbackOpen}

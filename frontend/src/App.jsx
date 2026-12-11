@@ -4,6 +4,7 @@ import { AuthProvider } from './context/AuthContext';
 import AppRoutes from './routes/AppRoutes';
 import CookieConsent from './components/common/CookieConsent';
 import ScrollToTop from './components/common/ScrollToTop';
+import AssistantWidget from './components/common/AssistantWidget';
 import { Toaster } from 'sonner';
 
 function App() {
@@ -12,6 +13,7 @@ function App() {
       <ScrollToTop />
       <AuthProvider>
         <AppRoutes />
+        <AssistantWidget />
         <CookieConsent />
       </AuthProvider>
       <Toaster position="top-right" richColors />

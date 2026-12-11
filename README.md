@@ -129,6 +129,10 @@ REFRESH_TOKEN_EXPIRES_IN=30d
 CLIENT_URL=http://localhost:5173
 FRONTEND_URL=http://localhost:5173
 
+# Optional AI answers for the in-app product guide (backend only)
+OPENAI_API_KEY=
+OPENAI_MODEL=gpt-4o-mini
+
 # Razorpay (https://dashboard.razorpay.com)
 RAZORPAY_KEY_ID=rzp_test_xxxx
 RAZORPAY_KEY_SECRET=your_secret
@@ -182,6 +186,8 @@ npm run dev
 ```
 
 The frontend runs on `http://localhost:5173` and the backend API on `http://localhost:5000`.
+
+The in-app Unfazed guide can navigate to supported areas and explain common workflows. Browser voice input requires speech-recognition support and microphone permission. AI-generated workflow answers are optional; configure `OPENAI_API_KEY` on the backend to enable them. Without it, the guide identifies that AI is unconfigured and retains its local navigation help. The guide does not access clinical notes or client records.
 
 ---
 

@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useSearchParams, Link } from 'react-router-dom';
 import api from '../../api/axios';
-import { Lock, HeartHandshake, Eye, EyeOff, Check, AlertCircle, ShieldCheck } from 'lucide-react';
+import AuthExperienceShell from '../../components/auth/AuthExperienceShell';
+import { Lock, Eye, EyeOff, Check, AlertCircle, ShieldCheck } from 'lucide-react';
 
 const SetupPasswordPage = () => {
   const [searchParams] = useSearchParams();
@@ -52,32 +53,28 @@ const SetupPasswordPage = () => {
 
   if (success) {
     return (
-      <div className="min-h-screen bg-cream flex items-center justify-center p-4">
-        <div className="bg-white rounded-2xl border border-[#E8E4DC] shadow-sm p-10 text-center max-w-sm w-full">
+      <AuthExperienceShell
+        audience="client"
+        title="Begin Your Journey Towards Better Wellbeing."
+        description="Your therapist has invited you to create a secure password and access your client portal."
+      >
+        <div className="max-w-sm py-4 text-center">
           <div className="w-14 h-14 rounded-full bg-emerald-100 flex items-center justify-center mx-auto mb-4">
             <Check className="w-7 h-7 text-emerald-600" />
           </div>
           <h2 className="text-xl font-bold text-[#1C1C1A] mb-1">You're all set!</h2>
           <p className="text-sm text-[#6B6860]">Redirecting you to your client portal…</p>
         </div>
-      </div>
+      </AuthExperienceShell>
     );
   }
 
   return (
-    <div className="min-h-screen bg-cream flex flex-col justify-center py-12 sm:px-6 lg:px-8">
-      <div className="sm:mx-auto sm:w-full sm:max-w-md">
-        <div className="text-center mb-8">
-          <div className="inline-flex w-12 h-12 rounded-xl bg-accent-500 text-white items-center justify-center shadow-md mb-4">
-            <HeartHandshake className="w-6 h-6" />
-          </div>
-          <h1 className="text-2xl font-bold tracking-tight text-[#1C1C1A]">Set Up Your Client Portal</h1>
-          <p className="mt-1 text-sm text-[#6B6860]">
-            Your therapist has invited you. Create a secure password to access your portal.
-          </p>
-        </div>
-
-        <div className="bg-white py-8 px-6 shadow-sm border border-[#E8E4DC] rounded-2xl sm:px-10">
+    <AuthExperienceShell
+      audience="client"
+      title="Begin Your Journey Towards Better Wellbeing."
+      description="Your therapist has invited you to create a secure password and access your client portal."
+    >
           <div className="flex items-center gap-2 text-xs text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-2 rounded-lg mb-6">
             <ShieldCheck className="w-4 h-4 text-emerald-600 flex-shrink-0" />
             <span>Your password is encrypted end-to-end. Your therapist will never see it.</span>
@@ -164,9 +161,7 @@ const SetupPasswordPage = () => {
               Sign in to Client Portal
             </Link>
           </p>
-        </div>
-      </div>
-    </div>
+    </AuthExperienceShell>
   );
 };
 

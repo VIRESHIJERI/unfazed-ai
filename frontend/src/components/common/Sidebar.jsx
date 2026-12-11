@@ -7,6 +7,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import FeedbackModal from './FeedbackModal';
+import BrandMark from './BrandMark';
 
 const navItems = [
   { name: 'Dashboard', path: '/dashboard', icon: LayoutDashboard },
@@ -36,9 +37,7 @@ const SidebarContent = ({ user, logout, onClose }) => {
     <>
       <div className="h-16 flex items-center px-6 border-b border-[#E8E4DC] justify-between flex-shrink-0">
         <div className="flex items-center gap-2.5">
-          <div className="w-9 h-9 rounded-lg bg-brand-500 text-white flex items-center justify-center font-bold text-lg shadow-sm">
-            U
-          </div>
+          <BrandMark />
           <div>
             <span className="text-xl font-bold tracking-tight text-[#1C1C1A]">Unfazed</span>
             <span className="block text-[10px] uppercase font-semibold text-brand-500 tracking-wider">Therapist SaaS</span>

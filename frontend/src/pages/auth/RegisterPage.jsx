@@ -3,6 +3,7 @@ import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import api from '../../api/axios';
 import Button from '../../components/common/Button';
+import AuthExperienceShell from '../../components/auth/AuthExperienceShell';
 import GoogleButton from '../../components/auth/GoogleButton';
 import { User, Lock, Mail, Globe, AlertCircle, CheckCircle2, CheckCircle, Eye, EyeOff, RefreshCw } from 'lucide-react';
 
@@ -99,21 +100,11 @@ const RegisterPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-cream flex flex-col justify-center py-12 sm:px-6 lg:px-8">
-      <div className="sm:mx-auto sm:w-full sm:max-w-md text-center">
-        <div className="inline-flex w-12 h-12 rounded-xl bg-brand-500 text-white items-center justify-center font-bold text-2xl shadow-md mb-3">
-          U
-        </div>
-        <h2 className="text-2xl font-bold tracking-tight text-[#1C1C1A]">
-          Create Your Practice on Unfazed
-        </h2>
-        <p className="mt-1 text-sm text-[#6B6860]">
-          Launch your digital clinic, accept bookings, and manage clients in minutes.
-        </p>
-      </div>
-
-      <div className="mt-6 sm:mx-auto sm:w-full sm:max-w-md">
-        <div className="bg-white py-8 px-6 shadow-sm border border-[#E8E4DC] sm:rounded-2xl sm:px-10">
+    <AuthExperienceShell
+      audience="therapist"
+      title="Make a Difference. Join Our Therapist Community."
+      description="Create your practice profile and bring bookings, client relationships, and practice details together in one considered space."
+    >
           {registeredSuccess ? (
             <div className="space-y-4 text-center py-4">
               <div className="w-14 h-14 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
@@ -299,9 +290,7 @@ const RegisterPage = () => {
               </div>
             </>
           )}
-        </div>
-      </div>
-    </div>
+    </AuthExperienceShell>
   );
 };
 

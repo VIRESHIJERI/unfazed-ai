@@ -3,6 +3,7 @@ import { useNavigate, Link, useSearchParams, useLocation } from 'react-router-do
 import { useAuth } from '../../context/AuthContext';
 import api from '../../api/axios';
 import Button from '../../components/common/Button';
+import AuthExperienceShell from '../../components/auth/AuthExperienceShell';
 import GoogleButton, { clearGoogleSessionKeys } from '../../components/auth/GoogleButton';
 import { User, Lock, Stethoscope, HeartHandshake, AlertCircle, CheckCircle, Mail, Eye, EyeOff } from 'lucide-react';
 
@@ -133,25 +134,22 @@ const LoginPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-cream flex flex-col justify-center py-12 sm:px-6 lg:px-8">
-      <div className="sm:mx-auto sm:w-full sm:max-w-md">
-        <div className="text-center">
-          <div className="inline-flex w-12 h-12 rounded-xl bg-brand-500 text-white items-center justify-center font-bold text-2xl shadow-md mb-3">
-            U
-          </div>
-          <h2 className="text-2xl font-bold tracking-tight text-[#1C1C1A]">Sign in to Unfazed</h2>
-          <p className="mt-1 text-sm text-[#6B6860]">
-            Cloud-based practice management for modern therapists
-          </p>
-        </div>
-
-        {/* Tab switch */}
-        <div className="mt-6 flex rounded-xl bg-[#E8E4DC] p-1">
+    <AuthExperienceShell
+      audience={isClient ? 'client' : 'therapist'}
+      title={isClient ? 'Welcome Back. Your Wellbeing Matters.' : 'Welcome Back, Therapist.'}
+      description={isClient
+        ? 'Sign in to your client portal to stay connected with your therapist and upcoming sessions.'
+        : 'Sign in to your practice to manage appointments, clients, and the details around your care.'}
+    >
+      {/* Tab switch */}
+      <div className="mb-6 flex rounded-full bg-[#F0EAF1] p-1.5" role="tablist" aria-label="Choose account type">
           <button
             type="button"
             onClick={() => { setIsClient(false); setError(''); setSuccess(''); setIsUnverified(false); }}
+            role="tab"
+            aria-selected={!isClient}
             className={`flex-1 flex items-center justify-center gap-2 py-2 text-xs font-semibold rounded-lg transition-all ${
-              !isClient ? 'bg-white text-[#1C1C1A] shadow-sm' : 'text-[#6B6860] hover:text-[#1C1C1A]'
+              !isClient ? 'bg-white text-[#302A37] shadow-sm' : 'text-[#68616E] hover:text-[#302A37]'
             }`}
           >
             <Stethoscope className="w-4 h-4 text-brand-500" />
@@ -160,18 +158,24 @@ const LoginPage = () => {
           <button
             type="button"
             onClick={() => { setIsClient(true); setError(''); setSuccess(''); setIsUnverified(false); }}
+            role="tab"
+            aria-selected={isClient}
             className={`flex-1 flex items-center justify-center gap-2 py-2 text-xs font-semibold rounded-lg transition-all ${
-              isClient ? 'bg-white text-[#1C1C1A] shadow-sm' : 'text-[#6B6860] hover:text-[#1C1C1A]'
+              isClient ? 'bg-white text-[#302A37] shadow-sm' : 'text-[#68616E] hover:text-[#302A37]'
             }`}
           >
             <HeartHandshake className="w-4 h-4 text-accent-500" />
             Client Portal
           </button>
-        </div>
       </div>
 
-      <div className="mt-6 sm:mx-auto sm:w-full sm:max-w-md">
-        <div className="bg-white py-8 px-6 shadow-sm border border-[#E8E4DC] sm:rounded-2xl sm:px-10">
+      {isClient && (
+        <p className="-mt-2 mb-5 rounded-xl border border-[#E8DCE3] bg-[#FBF4F5] px-3.5 py-3 text-xs leading-relaxed text-[#6F5562]" role="note">
+          Client portal access starts with an invitation from your therapist. Use the secure setup link they sent you to create your password.
+        </p>
+      )}
+
+      <div className="space-y-5">
           {redirectMessage && (
             <div className="mb-5 rounded-lg bg-blue-50 border border-blue-200 p-3.5 flex items-start gap-2.5 text-xs text-blue-800">
               <CheckCircle className="w-4 h-4 text-blue-600 flex-shrink-0 mt-0.5" />
@@ -299,9 +303,8 @@ const LoginPage = () => {
               </Link>
             </div>
           )}
-        </div>
       </div>
-    </div>
+    </AuthExperienceShell>
   );
 };
 

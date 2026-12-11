@@ -2,9 +2,10 @@ import React, { useState, useEffect } from 'react';
 import { Outlet, NavLink, useLocation } from 'react-router-dom';
 import {
   LayoutDashboard, Calendar, MessageSquare, CreditCard,
-  UserCircle, LogOut, HeartHandshake, X, Menu
+  UserCircle, LogOut, X, Menu
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import BrandMark from '../components/common/BrandMark';
 
 const navItems = [
   { name: 'Dashboard',  path: '/client',           icon: LayoutDashboard, end: true },
@@ -27,9 +28,7 @@ const SidebarContent = ({ user, logout, onClose }) => {
       {/* Logo / portal title */}
       <div className="h-16 flex items-center px-6 border-b border-slate-100 justify-between flex-shrink-0">
         <div className="flex items-center gap-2.5">
-          <div className="w-9 h-9 rounded-lg bg-accent-500 text-white flex items-center justify-center shadow-sm">
-            <HeartHandshake className="w-5 h-5" />
-          </div>
+          <BrandMark />
           <div>
             <span className="text-xl font-bold tracking-tight text-[#1C1C1A]">Unfazed</span>
             <span className="block text-[10px] uppercase font-semibold text-accent-500 tracking-wider">Client Portal</span>
@@ -143,14 +142,12 @@ const ClientLayout = () => {
             <Menu className="w-5 h-5" />
           </button>
           <div className="flex items-center gap-2">
-            <div className="w-7 h-7 rounded-lg bg-accent-500 text-white flex items-center justify-center">
-              <HeartHandshake className="w-4 h-4" />
-            </div>
+            <BrandMark className="w-7 h-7 rounded-lg" />
             <span className="font-bold text-slate-900 text-sm">Client Portal</span>
           </div>
         </header>
 
-        <main className="flex-1 px-4 sm:px-6 py-8">
+        <main className="flex-1 px-4 sm:px-6 py-8 page-enter">
           <Outlet />
         </main>
       </div>
